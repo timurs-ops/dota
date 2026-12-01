@@ -1,25 +1,23 @@
-// ============================================
-// ИИ-АССИСТЕНТ DOTA 2 (исправленный порядок + мета по атрибутам)
-// ============================================
-
 class DotaAI {
     constructor() {
         this.iconUrl = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/';
         this.itemUrl = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/';
+        this.hfModel = 'mistralai/Mistral-7B-Instruct-v0.3';
+        this.hfUrl = 'https://api-inference.huggingface.co/models/' + this.hfModel;
+        this.hfToken = localStorage.getItem('hf_token') || '';
 
-        // Словарь названий предметов (ключ = имя файла CDN)
         this.itemNames = {
-            'battle_fury':'Battle Fury','manta':'Manta Style','abyssal_blade':'Abyssal Blade',
+            'bfury':'Battle Fury','manta':'Manta Style','abyssal_blade':'Abyssal Blade',
             'butterfly':'Butterfly','black_king_bar':'BKB','blade_mail':'Blade Mail',
             'blink':'Blink Dagger','heart':'Heart','crimson_guard':'Crimson Guard',
             'pipe':'Pipe','ultimate_scepter':"Aghanim's",'aghanims_shard':"Aghanim's Shard",
             'force_staff':'Force Staff','glimmer_cape':'Glimmer Cape','guardian_greaves':'Guardian Greaves',
             'aether_lens':'Aether Lens','dragon_lance':'Dragon Lance','hurricane_pike':'Hurricane Pike',
-            'assault_cuirass':'Assault','skadi':'Eye of Skadi','diffusal_blade':'Diffusal Blade',
-            'bloodstone':'Bloodstone','linken_sphere':"Linken's",'orchid':'Orchid',
-            'greater_crit':'Daedalus','desolator':'Desolator','satanic':'Satanic','shivas_guard':"Shiva's",
-            'refresher':'Refresher','octarine_core':'Octarine','scythe_of_vyse':'Scythe',
-            'monkey_king_bar':'MKB','silver_edge':'Silver Edge','bloodthorn':'Bloodthorn',
+            'assault':'Assault','skadi':'Eye of Skadi','diffusal':'Diffusal Blade',
+            'bloodstone':'Bloodstone','sphere':"Linken's",'orchid':'Orchid',
+            'daedalus':'Daedalus','desolator':'Desolator','satanic':'Satanic','shivas':"Shiva's",
+            'refresher':'Refresher','octarine_core':'Octarine','sheepstick':'Scythe',
+            'mkb':'MKB','silver_edge':'Silver Edge','bloodthorn':'Bloodthorn',
             'travel_boots':'BoT','phase_boots':'Phase','power_treads':'Treads',
             'arcane_boots':'Arcane','tranquil_boots':'Tranquil','maelstrom':'Maelstrom','radiance':'Radiance'
         };
@@ -34,9 +32,9 @@ class DotaAI {
             'сторм':'Storm Spirit','морф':'Morphling','терра':'Terrorblade','тб':'Terrorblade','баратрум':'Spirit Breaker',
             'лик':'Lycan','волк':'Lycan','друид':'Lone Druid','магнус':'Magnus','энигма':'Enigma','ур':'Ursa','медведь':'Ursa',
             'лич':'Lich','лион':'Lion','шаман':'Shadow Shaman','рубик':'Rubick','бкб':'black_king_bar','блинк':'blink',
-            'аганим':'ultimate_scepter','даэдалус':'greater_crit','криты':'greater_crit','баттерфляй':'butterfly','бабочка':'butterfly',
-            'бф':'battle_fury','маэлстром':'maelstrom','радианс':'radiance','глиммер':'glimmer_cape','форс':'force_staff',
-            'сайз':'scythe_of_vyse','хекс':'scythe_of_vyse','харт':'heart','блейд мейл':'blade_mail','линкен':'linken_sphere',
+            'аганим':'ultimate_scepter','даэдалус':'daedalus','криты':'daedalus','баттерфляй':'butterfly','бабочка':'butterfly',
+            'бф':'bfury','маэлстром':'maelstrom','радианс':'radiance','глиммер':'glimmer_cape','форс':'force_staff',
+            'сайз':'sheepstick','хекс':'sheepstick','харт':'heart','блейд мейл':'blade_mail','линкен':'sphere',
             'фарм':'фарм','голда':'золото','деньги':'золото','ластхит':'ластхит','лх':'ластхит','денай':'денай',
             'пуш':'пуш','ганг':'ганг','ганк':'ганг','тимфайт':'тимфайт','файт':'тимфайт','драка':'тимфайт',
             'смок':'смок','дым':'смок','варды':'варды','рошан':'рошан','рош':'рошан','руны':'руны',
@@ -46,20 +44,20 @@ class DotaAI {
         };
 
         this.knowledgeBase = {
-            'новичок':'🎯 Для новичков: Джаггернаут, Кристал Мейден, Акс, Снайпер, Рейт Кинг, Лич. Простые и эффективные.',
+            'новичок':'🎯 Для новичков: Джаггернаут, Кристал Мейден, Акс, Снайпер, Рейт Кинг, Лич.',
             'ммр':'📊 ММР: калибровка 10 игр, +25/-25. Ранги: Херальд → Страж → Крестоносец → Архонт → Легенда → Древний → Божественный → Бессмертный.',
-            'фарм':'💰 Фарм: ластхит, Battle Fury/Maelstrom/Radiance, нейтралы между волнами, ТП для ротаций, не умирай.',
+            'фарм':'💰 Фарм: ластхит, Battle Fury/Maelstrom/Radiance, нейтралы между волнами, ТП для ротаций.',
             'роль':'🎭 Роли: 1️⃣ Керри 2️⃣ Мид 3️⃣ Оффлейн 4️⃣ Софт саппорт 5️⃣ Хард саппорт.',
             'варды':'👁️ Observer (видимость), Sentry (детект инвиза). Ставь на рунах, Рошане, входах в лес.',
             'рошан':'🐉 Рошан: спавн 15 мин, Aegis. Возрождение 8-11 мин. С 3 убийства — Cheese.',
             'руны':'✨ Руны: Bounty (золото, каждые 3 мин), Power (Double Damage, Haste, Invis, Regen — каждые 2 мин с 6:00).',
-            'смок':'💨 Smoke — невидимость команды 45 сек, 50 голды. Для гангов. Ломается на 1025 от врага.',
+            'смок':'💨 Smoke — невидимость команды 45 сек, 50 голды. Ломается на 1025 от врага.',
             'тп':'📜 TP — телепорт к зданию, 100 голды, каст 3 сек. Всегда носи!',
-            'тимфайт':'⚔️ Тимфайты: инициатор первым, фокус саппортов/керри, BKB вовремя, саппорты сейвят керри.',
+            'тимфайт':'⚔️ Тимфайты: инициатор первым, фокус саппортов/керри, BKB вовремя.',
             'лейнинг':'📍 Лейнинг: контролируй равновесие крипов, денай своих, харась врага, смотри миникарту.',
             'тильт':'😤 Тильт: перерыв после 2 поражений подряд. Не играй в плохом настроении.',
             'реплей':'📹 Реплеи: анализируй смерти, позиционирование, пропущенные возможности.',
-            'контр':'🔄 Контрпики: против инвиза — Sentry/Gem, против магии — BKB/Pipe, против физов — Ghost/Shiva, против хила — Spirit Vessel.',
+            'контр':'🔄 Контрпики: против инвиза — Sentry/Gem, против магии — BKB/Pipe, против физов — Ghost/Shiva.',
             'пик':'📋 Пик: баланс ролей, контроль инициации, сейв для керри, не 5 керри в команде.'
         };
 
@@ -74,7 +72,6 @@ class DotaAI {
         }).join(' ');
     }
 
-    // Генерация HTML с иконками предметов
     renderItems(items) {
         if (!items || !items.length) return '';
         let html = '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">';
@@ -108,6 +105,83 @@ class DotaAI {
             (metaBlock || '<br>💡 Нажми «🔄 Обновить мету» для винрейтов.');
     }
 
+    // 🧠 ЗАПРОС К НЕЙРОСЕТИ MISTRAL-7B
+    async askNeuralNetwork(question) {
+        if (!this.hfToken) return null;
+
+        const hero = (typeof findHero === 'function') ? findHero(question.toLowerCase()) : null;
+        const heroContext = hero ? `\nКонтекст: пользователь спрашивает про героя ${hero.name} (${hero.ru}, ${hero.role}, сложность ${hero.difficulty}).` : '';
+
+        const systemPrompt = `Ты — эксперт по игре Dota 2. Отвечай на русском языке, кратко и по делу. Используй эмодзи. Если спрашивают про предметы — перечисли их названия.${heroContext}`;
+
+        try {
+            const response = await fetch(this.hfUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + this.hfToken,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    inputs: `<s>[INST] ${systemPrompt}\n\nВопрос: ${question} [/INST]`,
+                    parameters: {
+                        max_new_tokens: 250,
+                        temperature: 0.7,
+                        return_full_text: false,
+                        do_sample: true
+                    },
+                    options: { wait_for_model: true }
+                })
+            });
+
+            if (!response.ok) {
+                console.warn('HF API error:', response.status);
+                return null;
+            }
+
+            const data = await response.json();
+            if (Array.isArray(data) && data[0] && data[0].generated_text) {
+                return data[0].generated_text.trim();
+            }
+            return null;
+        } catch (e) {
+            console.warn('Neural network error:', e);
+            return null;
+        }
+    }
+
+    // ЛОКАЛЬНЫЙ ОТВЕТ (FALLBACK)
+    getLocalAnswer(finalQ, lowerQ) {
+        const metaKeys = ['мета','meta','патч','patch','топ героев','сильные герои','актуальн','какой винрейт','винрейт у персонажей','винрейт героев','топ по винрейту','лучшие герои','персонажей','у всех','у героев'];
+        if (metaKeys.some(k => lowerQ.includes(k))) {
+            if (typeof getMetaByAttribute === 'function') {
+                const ans = getMetaByAttribute();
+                if (ans) return ans;
+            }
+        }
+
+        const winKeys = ['винрейт','winrate','win rate','процент побед'];
+        if (winKeys.some(k => lowerQ.includes(k))) {
+            if (typeof getWinrateAnswer === 'function') {
+                const ans = getWinrateAnswer(finalQ);
+                if (ans) return ans;
+            }
+        }
+
+        for (const [key, answer] of Object.entries(this.knowledgeBase)) {
+            if (finalQ.includes(key)) return answer;
+        }
+
+        const heroMention = (typeof findHero === 'function') ? findHero(finalQ) : null;
+        if (heroMention) return this.formatHeroAnswer(heroMention);
+
+        if (lowerQ.includes('как') && (lowerQ.includes('играть') || lowerQ.includes('начать'))) {
+            return '🎮 Основы: 1) Фарми 2) Покупай предметы 3) Тимфайты 4) Ломай башни. Спроси о герое или механике!';
+        }
+
+        return null;
+    }
+
+    // ГЛАВНАЯ ФУНКЦИЯ ОТВЕТА
     async getAnswer(question) {
         const processed = this.processSlang(question);
         const lowerQ = processed.toLowerCase();
@@ -116,9 +190,8 @@ class DotaAI {
             if (lowerQ.includes(syn)) finalQ += ' ' + orig;
         }
 
+        // 1. Билды — всегда локально
         const isBuild = lowerQ.includes('билд') || lowerQ.includes('предметы') || lowerQ.includes('что купить') || lowerQ.includes('сборк');
-
-        // 1. БИЛДЫ С КАРТИНКАМИ (теперь ПЕРВЫМ — до базы знаний!)
         if (isBuild) {
             const hero = (typeof findHero === 'function') ? findHero(finalQ) : null;
             if (hero) {
@@ -132,42 +205,26 @@ class DotaAI {
             return '🛒 Укажи героя! Например: "билд на Пуджа" или "что купить на цмку"';
         }
 
-        // 2. Мета по атрибутам
-        const metaKeys = ['мета','meta','патч','patch','топ героев','сильные герои','актуальн','какой винрейт','винрейт у персонажей','винрейт героев','топ по винрейту','лучшие герои','персонажей','у всех','у героев'];
-        if (metaKeys.some(k => lowerQ.includes(k))) {
-            if (typeof getMetaByAttribute === 'function') {
-                const ans = getMetaByAttribute();
-                if (ans) return ans;
-            }
-            if (typeof getMetaAnswer === 'function') {
-                const ans = getMetaAnswer();
-                if (ans) return ans;
-            }
+        // 2. Пробуем нейросеть
+        if (this.hfToken) {
+            const neuralAnswer = await this.askNeuralNetwork(processed);
+            if (neuralAnswer) return neuralAnswer;
         }
 
-        // 3. Винрейт конкретного героя
-        const winKeys = ['винрейт','winrate','win rate','процент побед'];
-        if (winKeys.some(k => lowerQ.includes(k))) {
-            if (typeof getWinrateAnswer === 'function') {
-                const ans = getWinrateAnswer(finalQ);
-                if (ans) return ans;
-            }
+        // 3. Fallback на локальную базу
+        const localAnswer = this.getLocalAnswer(finalQ, lowerQ);
+        if (localAnswer) return localAnswer;
+
+        // 4. Если токена нет
+        if (!this.hfToken) {
+            return '🤖 Нейросеть не подключена. Нажми **⚙️ Настройки ИИ** в шапке чата и вставь токен Hugging Face (бесплатно на huggingface.co). А пока могу ответить на вопросы из базы — попробуй "Расскажи про Пуджа", "Как фармить?", "Роли в Доте".';
         }
 
-        // 4. База знаний
-        for (const [key, answer] of Object.entries(this.knowledgeBase)) {
-            if (finalQ.includes(key)) return answer;
-        }
+        return '🤔 Попробуй спросить:<br>• "Билд на Пуджа"<br>• "Какая сейчас мета?"<br>• "Винрейт Инвокера"<br>• "Расскажи про Джаггернаута"<br>• "Что такое БКБ?"<br>• "Как фармить?"';
+    }
 
-        // 5. Герой
-        const heroMention = (typeof findHero === 'function') ? findHero(finalQ) : null;
-        if (heroMention) return this.formatHeroAnswer(heroMention);
-
-        if (lowerQ.includes('как') && (lowerQ.includes('играть') || lowerQ.includes('начать'))) {
-            return '🎮 Основы: 1) Фарми 2) Покупай предметы 3) Тимфайты 4) Ломай башни. Спроси о герое или механике!';
-        }
-
-        return '🤔 Попробуй спросить:<br>• "Билд на Пуджа" (с картинками предметов)<br>• "Какая сейчас мета?"<br>• "Винрейт Инвокера"<br>• "Расскажи про Джаггернаута"<br>• "Что такое БКБ?"<br>• "Как фармить?"';
+    isNeuralEnabled() {
+        return !!this.hfToken;
     }
 }
 
