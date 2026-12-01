@@ -154,3 +154,50 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeHeroModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHeroModal(); });
 });
+// ===== НАСТРОЙКИ ИИ (токен Hugging Face) =====
+const tokenModal = document.getElementById('tokenModal');
+const aiSettingsBtn = document.getElementById('aiSettingsBtn');
+const tokenModalClose = document.getElementById('tokenModalClose');
+const saveTokenBtn = document.getElementById('saveTokenBtn');
+const clearTokenBtn = document.getElementById('clearTokenBtn');
+const hfTokenInput = document.getElementById('hfTokenInput');
+const tokenStatus = document.getElementById('tokenStatus');
+
+if (aiSettingsBtn && tokenModal) {
+    aiSettingsBtn.addEventListener('click', () => {
+        hfTokenInput.value = dotaAI.hfToken || '';
+        tokenStatus.textContent = '';
+        tokenStatus.className = '';
+        tokenModal.classList.add('open');
+    });
+
+    tokenModalClose.addEventListener('click', () => tokenModal.classList.remove('open'));
+    tokenModal.addEventListener('click', e => { if (e.target === tokenModal) tokenModal.classList.remove('open'); });
+
+    saveTokenBtn.addEventListener('click', () => {
+        const token = hfTokenInput.value.trim();
+        if (!token) {
+            tokenStatus.textContent = '⚠️ Вставь токен';
+            tokenStatus.className = 'error';
+            return;
+        }
+        if (!token.startsWith('hf_')) {
+            tokenStatus.textContent = '⚠️ Токен должен начинаться с hf_';
+            tokenStatus.className = 'error';
+            return;
+        }
+        localStorage.setItem('hf_token', token);
+        dotaAI.hfToken = token;
+        tokenStatus.textContent = '✅ Токен сохранён! Нейросеть подключена.';
+        tokenStatus.className = 'success';
+        setTimeout(() => tokenModal.classList.remove('open'), 1500);
+    });
+
+    clearTokenBtn.addEventListener('click', () => {
+        localStorage.removeItem('hf_token');
+        dotaAI.hfToken = '';
+        hfTokenInput.value = '';
+        tokenStatus.textContent = '🗑 Токен удалён. Работает локальная база.';
+        tokenStatus.className = '';
+    });
+}
