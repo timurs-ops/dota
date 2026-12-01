@@ -153,8 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('heroModal');
     if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeHeroModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHeroModal(); });
-});
-// ===== НАСТРОЙКИ ИИ (токен Hugging Face) =====
+    // ===== НАСТРОЙКИ ИИ (токен Hugging Face) =====
 const tokenModal = document.getElementById('tokenModal');
 const aiSettingsBtn = document.getElementById('aiSettingsBtn');
 const tokenModalClose = document.getElementById('tokenModalClose');
@@ -201,3 +200,4 @@ if (aiSettingsBtn && tokenModal) {
         tokenStatus.className = '';
     });
 }
+});
