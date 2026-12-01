@@ -77,18 +77,19 @@ function openHeroModal(hero) {
     // Лучшая сборка предметов с иконками из Steam CDN
     let itemsHtml = '';
     if (s && s.items && s.items.length > 0) {
+        // ✅ ИСПРАВЛЕННЫЙ СЛОВАРЬ — имена файлов соответствуют Steam CDN
         const itemNames = {
-            'battle_fury': 'Battle Fury', 'manta': 'Manta Style', 'abyssal_blade': 'Abyssal Blade',
+            'bfury': 'Battle Fury', 'manta': 'Manta Style', 'abyssal_blade': 'Abyssal Blade',
             'butterfly': 'Butterfly', 'black_king_bar': 'BKB', 'blade_mail': 'Blade Mail',
             'blink': 'Blink Dagger', 'heart': 'Heart', 'crimson_guard': 'Crimson Guard',
             'pipe': 'Pipe', 'ultimate_scepter': "Aghanim's", 'aghanims_shard': "Aghanim's Shard",
             'force_staff': 'Force Staff', 'glimmer_cape': 'Glimmer Cape', 'guardian_greaves': 'Guardian Greaves',
             'aether_lens': 'Aether Lens', 'dragon_lance': 'Dragon Lance', 'hurricane_pike': 'Hurricane Pike',
-            'assault_cuirass': 'Assault', 'skadi': 'Eye of Skadi', 'diffusal_blade': 'Diffusal Blade',
-            'bloodstone': 'Bloodstone', 'linken_sphere': "Linken's", 'orchid': 'Orchid',
-            'greater_crit': 'Daedalus', 'desolator': 'Desolator', 'satanic': 'Satanic', 'shivas_guard': "Shiva's",
-            'refresher': 'Refresher', 'octarine_core': 'Octarine', 'scythe_of_vyse': 'Scythe',
-            'monkey_king_bar': 'MKB', 'silver_edge': 'Silver Edge', 'bloodthorn': 'Bloodthorn',
+            'assault': 'Assault', 'skadi': 'Eye of Skadi', 'diffusal': 'Diffusal Blade',
+            'bloodstone': 'Bloodstone', 'sphere': "Linken's", 'orchid': 'Orchid',
+            'daedalus': 'Daedalus', 'desolator': 'Desolator', 'satanic': 'Satanic', 'shivas': "Shiva's",
+            'refresher': 'Refresher', 'octarine_core': 'Octarine', 'sheepstick': 'Scythe',
+            'mkb': 'MKB', 'silver_edge': 'Silver Edge', 'bloodthorn': 'Bloodthorn',
             'travel_boots': 'BoT', 'phase_boots': 'Phase', 'power_treads': 'Treads',
             'arcane_boots': 'Arcane', 'tranquil_boots': 'Tranquil', 'maelstrom': 'Maelstrom', 'radiance': 'Radiance'
         };
@@ -153,51 +154,52 @@ document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('heroModal');
     if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeHeroModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHeroModal(); });
+
     // ===== НАСТРОЙКИ ИИ (токен Hugging Face) =====
-const tokenModal = document.getElementById('tokenModal');
-const aiSettingsBtn = document.getElementById('aiSettingsBtn');
-const tokenModalClose = document.getElementById('tokenModalClose');
-const saveTokenBtn = document.getElementById('saveTokenBtn');
-const clearTokenBtn = document.getElementById('clearTokenBtn');
-const hfTokenInput = document.getElementById('hfTokenInput');
-const tokenStatus = document.getElementById('tokenStatus');
+    const tokenModal = document.getElementById('tokenModal');
+    const aiSettingsBtn = document.getElementById('aiSettingsBtn');
+    const tokenModalClose = document.getElementById('tokenModalClose');
+    const saveTokenBtn = document.getElementById('saveTokenBtn');
+    const clearTokenBtn = document.getElementById('clearTokenBtn');
+    const hfTokenInput = document.getElementById('hfTokenInput');
+    const tokenStatus = document.getElementById('tokenStatus');
 
-if (aiSettingsBtn && tokenModal) {
-    aiSettingsBtn.addEventListener('click', () => {
-        hfTokenInput.value = dotaAI.hfToken || '';
-        tokenStatus.textContent = '';
-        tokenStatus.className = '';
-        tokenModal.classList.add('open');
-    });
+    if (aiSettingsBtn && tokenModal) {
+        aiSettingsBtn.addEventListener('click', () => {
+            hfTokenInput.value = dotaAI.hfToken || '';
+            tokenStatus.textContent = '';
+            tokenStatus.className = '';
+            tokenModal.classList.add('open');
+        });
 
-    tokenModalClose.addEventListener('click', () => tokenModal.classList.remove('open'));
-    tokenModal.addEventListener('click', e => { if (e.target === tokenModal) tokenModal.classList.remove('open'); });
+        tokenModalClose.addEventListener('click', () => tokenModal.classList.remove('open'));
+        tokenModal.addEventListener('click', e => { if (e.target === tokenModal) tokenModal.classList.remove('open'); });
 
-    saveTokenBtn.addEventListener('click', () => {
-        const token = hfTokenInput.value.trim();
-        if (!token) {
-            tokenStatus.textContent = '⚠️ Вставь токен';
-            tokenStatus.className = 'error';
-            return;
-        }
-        if (!token.startsWith('hf_')) {
-            tokenStatus.textContent = '⚠️ Токен должен начинаться с hf_';
-            tokenStatus.className = 'error';
-            return;
-        }
-        localStorage.setItem('hf_token', token);
-        dotaAI.hfToken = token;
-        tokenStatus.textContent = '✅ Токен сохранён! Нейросеть подключена.';
-        tokenStatus.className = 'success';
-        setTimeout(() => tokenModal.classList.remove('open'), 1500);
-    });
+        saveTokenBtn.addEventListener('click', () => {
+            const token = hfTokenInput.value.trim();
+            if (!token) {
+                tokenStatus.textContent = '⚠️ Вставь токен';
+                tokenStatus.className = 'error';
+                return;
+            }
+            if (!token.startsWith('hf_')) {
+                tokenStatus.textContent = '⚠️ Токен должен начинаться с hf_';
+                tokenStatus.className = 'error';
+                return;
+            }
+            localStorage.setItem('hf_token', token);
+            dotaAI.hfToken = token;
+            tokenStatus.textContent = '✅ Токен сохранён! Нейросеть подключена.';
+            tokenStatus.className = 'success';
+            setTimeout(() => tokenModal.classList.remove('open'), 1500);
+        });
 
-    clearTokenBtn.addEventListener('click', () => {
-        localStorage.removeItem('hf_token');
-        dotaAI.hfToken = '';
-        hfTokenInput.value = '';
-        tokenStatus.textContent = '🗑 Токен удалён. Работает локальная база.';
-        tokenStatus.className = '';
-    });
-}
+        clearTokenBtn.addEventListener('click', () => {
+            localStorage.removeItem('hf_token');
+            dotaAI.hfToken = '';
+            hfTokenInput.value = '';
+            tokenStatus.textContent = '🗑 Токен удалён. Работает локальная база.';
+            tokenStatus.className = '';
+        });
+    }
 });
