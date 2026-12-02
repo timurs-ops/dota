@@ -2,8 +2,9 @@ class DotaAI {
     constructor() {
         this.iconUrl = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/';
         this.itemUrl = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/';
-        this.hfModel = 'mistralai/Mistral-7B-Instruct-v0.3';
-        this.hfUrl = 'https://api-inference.huggingface.co/models/' + this.hfModel;
+       this.hfModel = 'mistralai/Mistral-7B-Instruct-v0.3';
+       this.hfUrl = 'https://router.huggingface.co/v1/chat/completions';
+    this.hfUseNewApi = true;
         this.hfToken = localStorage.getItem('hf_token') || '';
 
         this.itemNames = {
@@ -106,48 +107,48 @@ class DotaAI {
     }
 
     // 🧠 ЗАПРОС К НЕЙРОСЕТИ MISTRAL-7B
-    async askNeuralNetwork(question) {
-        if (!this.hfToken) return null;
+async askNeuralNetwork(question) {
+    if (!this.hfToken) return null;
 
-        const hero = (typeof findHero === 'function') ? findHero(question.toLowerCase()) : null;
-        const heroContext = hero ? `\nКонтекст: пользователь спрашивает про героя ${hero.name} (${hero.ru}, ${hero.role}, сложность ${hero.difficulty}).` : '';
+    const hero = (typeof findHero === 'function') ? findHero(question.toLowerCase()) : null;
+    const heroContext = hero ? `\nКонтекст: пользователь спрашивает про героя ${hero.name} (${hero.ru}, ${hero.role}, сложность ${hero.difficulty}).` : '';
 
-        const systemPrompt = `Ты — эксперт по игре Dota 2. Отвечай на русском языке, кратко и по делу. Используй эмодзи. Если спрашивают про предметы — перечисли их названия.${heroContext}`;
+    const systemPrompt = `Ты — эксперт по игре Dota 2. Отвечай на русском языке, кратко и по делу. Используй эмодзи.${heroContext}`;
 
-        try {
-            const response = await fetch(this.hfUrl, {
-                method: 'POST',
-                headers: {
-                    'Authorization': 'Bearer ' + this.hfToken,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    inputs: `<s>[INST] ${systemPrompt}\n\nВопрос: ${question} [/INST]`,
-                    parameters: {
-                        max_new_tokens: 250,
-                        temperature: 0.7,
-                        return_full_text: false,
-                        do_sample: true
-                    },
-                    options: { wait_for_model: true }
-                })
-            });
+    try {
+        // Новый endpoint (OpenAI-совместимый) — работает где старый блокируется
+        const response = await fetch(this.hfUrl, {
+            method: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + this.hfToken,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                model: this.hfModel,
+                messages: [
+                    { role: 'system', content: systemPrompt },
+                    { role: 'user', content: question }
+                ],
+                max_tokens: 300,
+                temperature: 0.7
+            })
+        });
 
-            if (!response.ok) {
-                console.warn('HF API error:', response.status);
-                return null;
-            }
-
-            const data = await response.json();
-            if (Array.isArray(data) && data[0] && data[0].generated_text) {
-                return data[0].generated_text.trim();
-            }
-            return null;
-        } catch (e) {
-            console.warn('Neural network error:', e);
+        if (!response.ok) {
+            console.warn('HF API error:', response.status);
             return null;
         }
+
+        const data = await response.json();
+        if (data.choices && data.choices[0] && data.choices[0].message) {
+            return data.choices[0].message.content.trim();
+        }
+        return null;
+    } catch (e) {
+        console.warn('Neural network error:', e);
+        return null;
     }
+}
 
     // ЛОКАЛЬНЫЙ ОТВЕТ (FALLBACK)
     getLocalAnswer(finalQ, lowerQ) {
