@@ -56,9 +56,20 @@ nav a:hover{color:var(--accent)}
 .hero-meta{font-size:12px;color:var(--light);letter-spacing:.5px}
 .hero-footer{margin-top:80px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--light)}
 .hero-visual{position:relative}
-.mountains{background:var(--bg2);border-radius:4px;overflow:hidden;aspect-ratio:2/1;position:relative}
+.mountains{
+  background:var(--bg2);
+  border-radius:4px;
+  overflow:hidden;
+  position:relative;
+  width:100%;
+}
 .mountains svg,
-.mountains-img{width:100%;height:100%;display:block;object-fit:cover}
+.mountains-img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+}
 .mountains-caption{
   position:absolute;bottom:16px;right:20px;
   font-size:10px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;
