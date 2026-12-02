@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dota 2 AI Assistant — база героев и ИИ-помощник</title>
+<title>Dota 2 AI — Древняя игра. Новый интеллект.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,148 +15,110 @@
 <header>
   <div class="container header-in">
     <a href="#" class="logo">
-      <span class="logo-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
-          <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/>
-        </svg>
-      </span>
+      <span class="logo-icon">道</span>
       DOTA 2 AI
     </a>
     <nav id="nav">
       <a href="#features">Возможности</a>
-      <a href="#heroes">Герои</a>
-      <a href="#chat">ИИ-чат</a>
-      <a href="#process">Как работает</a>
+      <a href="#chat">Диалог</a>
+      <a href="#path">Ваш путь</a>
+      <a href="#philosophy">Философия</a>
     </nav>
-    <a href="#chat" class="btn">Спросить ИИ <span class="arr">→</span></a>
+    <a href="#chat" class="btn">Начать диалог <span class="arr">↗</span></a>
     <button class="burger" id="burger"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<!-- HERO -->
+<!-- 01 / HERO -->
 <section class="hero">
-  <div class="container hero-layout">
-    <div class="reveal visible">
-      <span class="badge">🎮 База героев + ИИ-ассистент</span>
-      <h1>Твой надёжный <span class="accent">ИИ</span> в мире Dota 2</h1>
-      <p>125 героев с иконками, умный поиск на русском и ИИ-ассистент, который отвечает на вопросы о героях, предметах, билдах и стратегиях. Полностью бесплатно.</p>
-      <div class="hero-actions">
-        <a href="#chat" class="btn">Спросить ИИ <span class="arr">→</span></a>
-        <a href="#heroes" class="phone-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>
-          125 героев в базе
-        </a>
-      </div>
-    </div>
-    <div class="stats-card reveal visible">
-      <div class="stats-head">
-        <h3>База Dota 2</h3>
-        <span class="stats-pill">125 героев</span>
-      </div>
-      <div class="metric">
-        <div class="metric-top"><span class="lbl">Герои с иконками</span><span class="val">125</span></div>
-        <div class="bar"><div class="bar-fill" data-width="100"></div></div>
-      </div>
-      <div class="metric">
-        <div class="metric-top"><span class="lbl">Темы ИИ на русском</span><span class="val">40+</span></div>
-        <div class="bar"><div class="bar-fill" data-width="85"></div></div>
-      </div>
-      <div class="metric">
-        <div class="metric-top"><span class="lbl">Бесплатно навсегда</span><span class="val">100%</span></div>
-        <div class="bar"><div class="bar-fill" data-width="100"></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ВОЗМОЖНОСТИ -->
-<section id="features">
   <div class="container">
-    <span class="badge dot reveal">Возможности сайта</span>
-    <h2 class="sec-title reveal">Всё для взрывного роста твоего скилла</h2>
-    <div class="srv-grid">
-      <div class="srv-card span-3 reveal">
-        <div class="srv-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div>
-        <h3>База героев</h3>
-        <div class="srv-sub">125 героев с иконками</div>
-        <p>Все актуальные герои Dota 2 с атрибутами, ролями, сложностью и иконками с официального CDN Valve.</p>
+    <div class="hero-label">人工智能 / ДРЕВНЯЯ ИГРА. НОВЫЙ ИНТЕЛЛЕКТ.</div>
+    <div class="hero-grid">
+      <div class="hero-text reveal visible">
+        <h1>Древняя игра.<br><em>Новый интеллект.</em></h1>
+        <p class="hero-sub">Меньше рутины. Больше смысла.</p>
+        <p class="hero-desc">Думайте глубже, играйте умнее и находите простые решения вместе с вашим ИИ-помощником по Dota 2.</p>
+        <div class="hero-actions">
+          <a href="#chat" class="btn">Начать диалог <span class="arr">↗</span></a>
+          <a href="#heroes" class="btn btn-outline">Открыть героев</a>
+        </div>
+        <div class="hero-meta">Без установки · На русском языке · В вашем ритме</div>
       </div>
-      <div class="srv-card span-3 reveal">
-        <div class="srv-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-        <h3>ИИ-ассистент</h3>
-        <div class="srv-sub">Отвечает по-русски</div>
-        <p>Спроси про героя, предмет или механику — ИИ ответит из базы знаний: MMR, фарм, билды, контрпики, роли.</p>
-      </div>
-      <div class="srv-card span-2 reveal">
-        <div class="srv-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
-        <h3>Умный поиск</h3>
-        <div class="srv-sub">Русский и сленг</div>
-        <p>Ищет по имени на русском и английском: «Пудж», «Pudge», «цмка», «па» — ИИ понимает даже сленг.</p>
-      </div>
-      <div class="srv-card span-2 reveal">
-        <div class="srv-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg></div>
-        <h3>Фильтры</h3>
-        <div class="srv-sub">Атрибут, роль, сложность</div>
-        <p>Отфильтруй героев по Силе/Ловкости/Интеллекту, роли (керри, мид, саппорт) и сложности.</p>
-      </div>
-      <div class="srv-card span-2 reveal">
-        <div class="srv-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-        <h3>Актуальная мета</h3>
-        <div class="srv-sub">Винрейты после патчей</div>
-        <p>ИИ подтягивает свежие винрейты и пикрейты героев из OpenDota — данные обновляются после каждого патча.</p>
-      </div>
-      <div class="srv-card span-2 reveal">
-        <div class="srv-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></div>
-        <h3>100% бесплатно</h3>
-        <div class="srv-sub">Без API-ключей</div>
-        <p>Работает на GitHub Pages без сервера и платных сервисов. История чата хранится в твоём браузере.</p>
+      <div class="hero-visual reveal visible">
+        <div class="mountains">
+          <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,400 L0,280 L80,200 L150,260 L220,150 L300,220 L380,100 L460,180 L540,80 L620,160 L700,120 L800,200 L800,400 Z" fill="#1a1a1a"/>
+            <path d="M0,400 L0,320 L100,240 L180,300 L260,200 L340,260 L420,160 L500,230 L580,140 L660,210 L740,170 L800,240 L800,400 Z" fill="#2a2a2a"/>
+            <path d="M0,400 L0,350 L120,290 L200,330 L280,260 L360,310 L440,230 L520,290 L600,220 L680,270 L760,240 L800,280 L800,400 Z" fill="#3a3a3a"/>
+            <path d="M380,100 L400,130 L420,105 L410,140 L430,120" stroke="#b83a2d" stroke-width="1.5" fill="none"/>
+            <path d="M540,80 L555,110 L575,85 L565,120 L585,100" stroke="#b83a2d" stroke-width="1.5" fill="none"/>
+            <path d="M220,150 L235,180 L255,155 L245,190 L265,170" stroke="#b83a2d" stroke-width="1.5" fill="none"/>
+          </svg>
+          <div class="mountains-caption">问新而生 / НАВСТРЕЧУ НОВОМУ</div>
+        </div>
       </div>
     </div>
+    <div class="hero-footer">01 / НА ПЕРЕСЕЧЕНИИ ИГРЫ И ИНТЕЛЛЕКТА</div>
   </div>
 </section>
 
-<!-- ПОЧЕМУ МЫ -->
-<section class="why" id="why">
-  <div class="container why-grid">
-    <div class="num-grid reveal">
-      <div class="num-card"><div class="n"><span data-count="125">0</span></div><div class="t">героев в базе с иконками</div></div>
-      <div class="num-card"><div class="n"><span data-count="40">0</span>+</div><div class="t">тем знает ИИ на русском</div></div>
-      <div class="num-card"><div class="n"><span data-count="3">0</span></div><div class="t">фильтра для поиска героев</div></div>
-      <div class="num-card"><div class="n"><span data-count="100">0</span>%</div><div class="t">бесплатно, без регистрации</div></div>
-    </div>
-    <div class="why-text reveal">
-      <span class="badge dot">Почему этот сайт</span>
-      <h2 class="sec-title" style="margin-bottom:24px">Больше чем просто вики</h2>
-      <p>Мы не просто храним список героев — мы строим умного помощника. Карточка каждого героя открывается в один клик, а ИИ понимает обычный человеческий язык и игровой сленг.</p>
-      <p>База знаний постоянно пополняется: механики, предметы, руны, Рошан, тайминги и стратегии — всё в одном чате.</p>
-      <p class="bold-line">Отвечает по-русски, включая сленг: «цмка», «па», «фантик», «квопа»</p>
-    </div>
-  </div>
-</section>
-
-<!-- ПРОЦЕСС -->
-<section id="process">
+<!-- 02 / ДИАЛОГ -->
+<section class="dialogue" id="chat">
   <div class="container">
-    <div class="center">
-      <span class="badge dot reveal">Как это работает</span>
-      <h2 class="sec-title reveal">Четыре шага к стабильному росту MMR</h2>
+    <div class="dialogue-label">02 / ПРОСТРАНСТВО ДЛЯ МЫСЛИ</div>
+    <div class="dialogue-grid">
+      <div class="dialogue-text reveal">
+        <h2>Большие идеи<br>начинаются<br>с диалога.</h2>
+        <p>Спросите так, как спросили бы человека. ИИ поймёт контекст, предложит варианты и поможет развить вашу мысль о Dota 2.</p>
+        <div class="dialogue-prompts">
+          <button class="prompt-btn" data-question="Расскажи про Пуджа">Расскажи про Пуджа ↗</button>
+          <button class="prompt-btn" data-question="Какая сейчас мета?">Объясни мету простыми словами ↗</button>
+          <button class="prompt-btn" data-question="Билд на Антимага">Помоги найти билд для героя ↗</button>
+        </div>
+      </div>
+      <div class="chat-demo reveal">
+        <div class="chat-demo-head">
+          <span class="chat-demo-title">Dota 2 AI</span>
+          <button id="clearChatBtn" class="chat-demo-new">Новый диалог +</button>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="message bot-message">
+            <span class="msg-logo">道</span>
+            <div class="msg-body">
+              <strong>DAO</strong>
+              <p>Начнём с главного — с вашего вопроса. Я помогу разобраться в героях, билдах, механиках и мете Dota 2.</p>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="userInput" placeholder="Продолжите мысль...">
+          <button id="sendBtn" class="btn-send">↑</button>
+        </div>
+      </div>
     </div>
-    <div class="proc-grid">
-      <div class="proc-card reveal">
-        <div class="proc-head"><span class="proc-num">01</span><h3>Найди героя</h3></div>
-        <p>Поиск или фильтры: атрибут, роль, сложность. Клик по герою открывает карточку с винрейтами.</p>
+  </div>
+</section>
+
+<!-- 03 / ПУТЬ -->
+<section class="path" id="path">
+  <div class="container">
+    <div class="path-label">03 / ВАШ ПУТЬ</div>
+    <h2 class="path-title reveal">От вопроса — к ясности.</h2>
+    <div class="path-grid">
+      <div class="path-card reveal">
+        <div class="path-num">01</div>
+        <h3>Сформулируйте мысль</h3>
+        <p>Задайте вопрос, опишите задачу или поделитесь тем, что вас вдохновляет в Dota 2.</p>
       </div>
-      <div class="proc-card reveal">
-        <div class="proc-head"><span class="proc-num">02</span><h3>Спроси ИИ</h3></div>
-        <p>Напиши вопрос в чат: про билд, контрпики, механики или мету текущего патча.</p>
+      <div class="path-card reveal">
+        <div class="path-num">02</div>
+        <h3>Исследуйте варианты</h3>
+        <p>Уточняйте, сравнивайте и смотрите на привычное под новым углом — с помощью ИИ и базы героев.</p>
       </div>
-      <div class="proc-card reveal">
-        <div class="proc-head"><span class="proc-num">03</span><h3>Получи ответ</h3></div>
-        <p>ИИ ответит из базы знаний и покажет актуальные винрейты героев из OpenDota.</p>
-      </div>
-      <div class="proc-card reveal">
-        <div class="proc-head"><span class="proc-num">04</span><h3>Выигрывай</h3></div>
-        <p>Применяй советы в игре: фарми эффективнее, пикай контрпики и поднимай MMR.</p>
+      <div class="path-card reveal">
+        <div class="path-num">03</div>
+        <h3>Воплотите в жизнь</h3>
+        <p>Соберите лучшее в готовый результат. Последнее слово всегда за вами — в игре и в решениях.</p>
       </div>
     </div>
   </div>
@@ -164,8 +127,8 @@
 <!-- БАЗА ГЕРОЕВ -->
 <section class="heroes-sec" id="heroes">
   <div class="container">
-    <span class="badge dot reveal">База героев</span>
-    <h2 class="sec-title reveal">Все 125 героев Dota 2</h2>
+    <div class="heroes-label">04 / АРХИВ ГЕРОЕВ</div>
+    <h2 class="heroes-title reveal">Все 125 героев Dota 2.</h2>
     <input type="text" id="heroSearch" placeholder="Поиск героя: Pudge, Пудж, цмка...">
     <div id="filters" class="filters-container"></div>
     <div id="heroCount" class="hero-count"></div>
@@ -173,37 +136,64 @@
   </div>
 </section>
 
-<!-- ИИ ЧАТ -->
-<section class="chat-sec" id="chat">
+<!-- 05 / ФИЛОСОФИЯ -->
+<section class="philosophy" id="philosophy">
   <div class="container">
-    <span class="badge dot reveal">ИИ-ассистент</span>
-    <h2 class="sec-title reveal">Спроси что угодно о Dota 2</h2>
-    <div class="chat-box reveal">
-      <!-- Панель инструментов чата -->
-      <div class="chat-toolbar">
-        <span class="chat-status" id="metaStatus">Мета: загрузка данных...</span>
-        <div class="chat-tools">
-          <button id="refreshMetaBtn" class="tool-btn" title="Загрузить свежие винрейты героев">🔄 Обновить мету</button>
-          <button id="clearChatBtn" class="tool-btn danger" title="Очистить переписку с ИИ">🗑 Сбросить диалог</button>
-        </div>
+    <div class="philosophy-label">05 / ФИЛОСОФИЯ DOTA 2 AI</div>
+    <div class="philosophy-grid">
+      <div class="philosophy-text reveal">
+        <h2>Технологии меняются.<br><em>Человечность остаётся.</em></h2>
+        <p>Мы верим в ИИ, который не заглушает ваш голос, а помогает ему звучать. Не думает вместо вас, а открывает пространство для новых мыслей и решений в Dota 2.</p>
       </div>
-      <div id="chatMessages" class="chat-messages">
-        <div class="message bot-message"><strong>AI:</strong> Привет! Спроси про героев, предметы, билды или мету текущего патча — отвечу по-русски! 🎮</div>
-      </div>
-      <div class="chat-input">
-</div>
-        <input type="text" id="userInput" placeholder="Например: винрейт Пуджа, топ героев...">
-        <button id="sendBtn" class="btn">Отправить</button>
+      <div class="philosophy-visual reveal">
+        <div class="vertical-text">以人为本</div>
+        <div class="vertical-caption">ЧЕЛОВЕК В ЦЕНТРЕ</div>
       </div>
     </div>
-    <div class="quick-wrap reveal">
-      <h4>Популярные вопросы:</h4>
-      <div class="questions-list">
-        <button class="quick-btn" data-question="Лучшие герои для новичков?">Новичкам</button>
-        <button class="quick-btn" data-question="Какая сейчас мета?">Мета патча</button>
-        <button class="quick-btn" data-question="Винрейт Пуджа">Винрейт Пуджа</button>
-        <button class="quick-btn" data-question="Билд на Pudge">Билд на Пуджа</button>
-        <button class="quick-btn" data-question="Что такое MMR?">MMR</button>
+  </div>
+</section>
+
+<!-- 06 / ВОЗМОЖНОСТИ -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="features-label">06 / ВОЗМОЖНОСТИ</div>
+    <h2 class="features-title reveal">Всё для роста вашего скилла.</h2>
+    <div class="features-grid">
+      <div class="feature-card span-3 reveal">
+        <div class="feature-icon">道</div>
+        <h3>База героев</h3>
+        <div class="feature-sub">125 героев с иконками</div>
+        <p>Все актуальные герои Dota 2 с атрибутами, ролями, сложностью и иконками с официального CDN Valve.</p>
+      </div>
+      <div class="feature-card span-3 reveal">
+        <div class="feature-icon">智</div>
+        <h3>ИИ-ассистент</h3>
+        <div class="feature-sub">Отвечает по-русски</div>
+        <p>Спроси про героя, предмет или механику — ИИ ответит из базы знаний: MMR, фарм, билды, контрпики, роли.</p>
+      </div>
+      <div class="feature-card span-2 reveal">
+        <div class="feature-icon">搜</div>
+        <h3>Умный поиск</h3>
+        <div class="feature-sub">Русский и сленг</div>
+        <p>Ищет по имени на русском и английском: «Пудж», «Pudge», «цмка», «па» — ИИ понимает даже сленг.</p>
+      </div>
+      <div class="feature-card span-2 reveal">
+        <div class="feature-icon">滤</div>
+        <h3>Фильтры</h3>
+        <div class="feature-sub">Атрибут, роль, сложность</div>
+        <p>Отфильтруй героев по Силе/Ловкости/Интеллекту, роли и сложности.</p>
+      </div>
+      <div class="feature-card span-2 reveal">
+        <div class="feature-icon">势</div>
+        <h3>Актуальная мета</h3>
+        <div class="feature-sub">Винрейты после патчей</div>
+        <p>ИИ подтягивает свежие винрейты героев — данные обновляются после каждого патча.</p>
+      </div>
+      <div class="feature-card span-2 reveal">
+        <div class="feature-icon">道</div>
+        <h3>100% бесплатно</h3>
+        <div class="feature-sub">Без API-ключей</div>
+        <p>Работает на GitHub Pages без сервера и платных сервисов. История чата хранится в твоём браузере.</p>
       </div>
     </div>
   </div>
@@ -214,10 +204,11 @@
   <div class="container">
     <div class="cta-card reveal">
       <div>
-        <h2>Готов поднять свой MMR?</h2>
-        <p>Спроси ИИ прямо сейчас — получи совет по герою, билду или стратегии за секунду. Бесплатно и без регистрации.</p>
+        <div class="cta-label">ГОТОВЫ ПОДНЯТЬ СВОЙ MMR?</div>
+        <h2>Спросите ИИ прямо сейчас.</h2>
+        <p>Получите совет по герою, билду или стратегии за секунду. Бесплатно и без регистрации.</p>
       </div>
-      <a href="#chat" class="btn">Спросить ИИ <span class="arr">→</span></a>
+      <a href="#chat" class="btn">Начать диалог <span class="arr">↗</span></a>
     </div>
   </div>
 </section>
@@ -228,17 +219,17 @@
     <div class="f-grid">
       <div>
         <a href="#" class="logo" style="margin-bottom:16px">
-          <span class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span>
+          <span class="logo-icon">道</span>
           DOTA 2 AI
         </a>
-        <p>Неофициальный фанатский проект по Dota 2. База героев и ИИ-ассистент для роста твоего скилла.</p>
+        <p>Неофициальный фанатский проект по Dota 2. База героев и ИИ-ассистент для роста вашего скилла.</p>
       </div>
       <div>
         <h4>Ссылки</h4>
         <div class="f-contact">
-          <a href="https://www.dota2.com" target="_blank">🌐 Официальный сайт Dota 2</a>
-          <a href="#heroes">🛡️ База героев</a>
-          <a href="#chat">🤖 ИИ-чат</a>
+          <a href="https://www.dota2.com" target="_blank">Официальный сайт Dota 2</a>
+          <a href="#heroes">База героев</a>
+          <a href="#chat">ИИ-чат</a>
         </div>
       </div>
       <div>
@@ -257,7 +248,7 @@
   </div>
 </footer>
 
-<!-- КАРТОЧКА ГЕРОЯ (открывается по клику вместо чата) -->
+<!-- КАРТОЧКА ГЕРОЯ -->
 <div class="modal" id="heroModal">
   <div class="modal-box">
     <button class="modal-close" id="heroModalClose">×</button>
@@ -267,38 +258,33 @@
 
 <!-- СКРИПТЫ (порядок важен!) -->
 <script src="js/heroes.js"></script>
-<script src="js/ai.js"></script>
 <script src="js/meta.js"></script>
+<script src="js/ai.js"></script>
 <script src="js/app.js"></script>
 
-<!-- Анимации дизайна -->
 <script>
+// Бургер-меню
 document.getElementById('burger').addEventListener('click', () => {
   document.getElementById('nav').classList.toggle('open');
 });
 document.querySelectorAll('#nav a').forEach(a =>
   a.addEventListener('click', () => document.getElementById('nav').classList.remove('open')));
 
+// Анимации появления
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
 }), {threshold: .12});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-setTimeout(() => document.querySelectorAll('.bar-fill').forEach(b =>
-  b.style.width = b.dataset.width + '%'), 400);
-
-const cio = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const el = e.target, target = +el.dataset.count, t0 = performance.now();
-  const tick = t => {
-    const p = Math.min((t - t0) / 1200, 1);
-    el.textContent = Math.round(target * p);
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-  cio.unobserve(el);
-}), {threshold: .5});
-document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+// Быстрые вопросы
+document.querySelectorAll('.prompt-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.getElementById('userInput').value = b.getAttribute('data-question');
+    document.getElementById('chat').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => document.getElementById('sendBtn').click(), 600);
+  });
+});
 </script>
+
 </body>
 </html>
