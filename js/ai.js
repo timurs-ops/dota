@@ -1,11 +1,16 @@
+// ============================================
+// ИИ-АССИСТЕНТ: DeepSeek API + локальная база (fallback)
+// ============================================
+
+// ⚠️ ВСТАВЬ СЮДА СВОЙ КЛЮЧ DEEPSEEK (получи на https://platform.deepseek.com)
+const DEEPSEEK_API_KEY = 'sk-2c0dcb736f2a4be18b35f49b665b06e2';
+
 class DotaAI {
     constructor() {
         this.iconUrl = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/';
         this.itemUrl = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/';
-       this.hfModel = 'mistralai/Mistral-7B-Instruct-v0.3';
-       this.hfUrl = 'https://router.huggingface.co/v1/chat/completions';
-    this.hfUseNewApi = true;
-        this.hfToken = localStorage.getItem('hf_token') || '';
+        this.deepseekUrl = 'https://api.deepseek.com/chat/completions';
+        this.deepseekModel = 'deepseek-chat';
 
         this.itemNames = {
             'bfury':'Battle Fury','manta':'Manta Style','abyssal_blade':'Abyssal Blade',
@@ -100,55 +105,55 @@ class DotaAI {
             }
         }
         return '<div style="display:flex;align-items:center;gap:15px;margin-bottom:10px">' +
-            '<img src="' + iconUrl + '" style="width:100px;height:56px;object-fit:cover;border-radius:8px;border:2px solid #ff6b2c" onerror="this.style.display=\'none\'">' +
+            '<img src="' + iconUrl + '" style="width:100px;height:56px;object-fit:cover;border-radius:8px;border:2px solid #b83a2d" onerror="this.style.display=\'none\'">' +
             '<div><strong>' + hero.name + '</strong> (' + hero.ru + ')<br>⚔️ ' + attrRu[hero.attr] +
             ' · 🎯 ' + hero.role + ' · ⭐ ' + diffRu[hero.difficulty] + '</div></div>' +
             (metaBlock || '<br>💡 Нажми «🔄 Обновить мету» для винрейтов.');
     }
 
-    // 🧠 ЗАПРОС К НЕЙРОСЕТИ MISTRAL-7B
-async askNeuralNetwork(question) {
-    if (!this.hfToken) return null;
+    // 🧠 ЗАПРОС К DEEPSEEK
+    async askDeepSeek(question) {
+        if (!DEEPSEEK_API_KEY || DEEPSEEK_API_KEY.includes('ВСТАВЬ')) return null;
 
-    const hero = (typeof findHero === 'function') ? findHero(question.toLowerCase()) : null;
-    const heroContext = hero ? `\nКонтекст: пользователь спрашивает про героя ${hero.name} (${hero.ru}, ${hero.role}, сложность ${hero.difficulty}).` : '';
+        const hero = (typeof findHero === 'function') ? findHero(question.toLowerCase()) : null;
+        const heroContext = hero ? `\nКонтекст: пользователь спрашивает про героя ${hero.name} (${hero.ru}, ${hero.role}, сложность ${hero.difficulty}).` : '';
 
-    const systemPrompt = `Ты — эксперт по игре Dota 2. Отвечай на русском языке, кратко и по делу. Используй эмодзи.${heroContext}`;
+        try {
+            const response = await fetch(this.deepseekUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + DEEPSEEK_API_KEY,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    model: this.deepseekModel,
+                    messages: [
+                        {
+                            role: 'system',
+                            content: `Ты — эксперт по игре Dota 2 с многолетним опытом. Отвечай на русском языке, кратко и по делу (до 100 слов). Используй эмодзи для наглядности. Если спрашивают про предметы — перечисли их названия. Отвечай дружелюбно, как опытный игрок новичку.${heroContext}`
+                        },
+                        { role: 'user', content: question }
+                    ],
+                    temperature: 0.7,
+                    max_tokens: 400
+                })
+            });
 
-    try {
-        // Новый endpoint (OpenAI-совместимый) — работает где старый блокируется
-        const response = await fetch(this.hfUrl, {
-            method: 'POST',
-            headers: {
-                'Authorization': 'Bearer ' + this.hfToken,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                model: this.hfModel,
-                messages: [
-                    { role: 'system', content: systemPrompt },
-                    { role: 'user', content: question }
-                ],
-                max_tokens: 300,
-                temperature: 0.7
-            })
-        });
+            if (!response.ok) {
+                console.warn('DeepSeek API error:', response.status);
+                return null;
+            }
 
-        if (!response.ok) {
-            console.warn('HF API error:', response.status);
+            const data = await response.json();
+            if (data.choices && data.choices[0] && data.choices[0].message) {
+                return data.choices[0].message.content.trim();
+            }
+            return null;
+        } catch (e) {
+            console.warn('DeepSeek error:', e);
             return null;
         }
-
-        const data = await response.json();
-        if (data.choices && data.choices[0] && data.choices[0].message) {
-            return data.choices[0].message.content.trim();
-        }
-        return null;
-    } catch (e) {
-        console.warn('Neural network error:', e);
-        return null;
     }
-}
 
     // ЛОКАЛЬНЫЙ ОТВЕТ (FALLBACK)
     getLocalAnswer(finalQ, lowerQ) {
@@ -191,7 +196,7 @@ async askNeuralNetwork(question) {
             if (lowerQ.includes(syn)) finalQ += ' ' + orig;
         }
 
-        // 1. Билды — всегда локально
+        // 1. Билды — всегда локально (быстро и с картинками)
         const isBuild = lowerQ.includes('билд') || lowerQ.includes('предметы') || lowerQ.includes('что купить') || lowerQ.includes('сборк');
         if (isBuild) {
             const hero = (typeof findHero === 'function') ? findHero(finalQ) : null;
@@ -206,26 +211,15 @@ async askNeuralNetwork(question) {
             return '🛒 Укажи героя! Например: "билд на Пуджа" или "что купить на цмку"';
         }
 
-        // 2. Пробуем нейросеть
-        if (this.hfToken) {
-            const neuralAnswer = await this.askNeuralNetwork(processed);
-            if (neuralAnswer) return neuralAnswer;
-        }
+        // 2. Пробуем DeepSeek (нейросеть)
+        const deepseekAnswer = await this.askDeepSeek(processed);
+        if (deepseekAnswer) return deepseekAnswer;
 
         // 3. Fallback на локальную базу
         const localAnswer = this.getLocalAnswer(finalQ, lowerQ);
         if (localAnswer) return localAnswer;
 
-        // 4. Если токена нет
-        if (!this.hfToken) {
-            return '🤖 Нейросеть не подключена. Нажми **⚙️ Настройки ИИ** в шапке чата и вставь токен Hugging Face (бесплатно на huggingface.co). А пока могу ответить на вопросы из базы — попробуй "Расскажи про Пуджа", "Как фармить?", "Роли в Доте".';
-        }
-
         return '🤔 Попробуй спросить:<br>• "Билд на Пуджа"<br>• "Какая сейчас мета?"<br>• "Винрейт Инвокера"<br>• "Расскажи про Джаггернаута"<br>• "Что такое БКБ?"<br>• "Как фармить?"';
-    }
-
-    isNeuralEnabled() {
-        return !!this.hfToken;
     }
 }
 
