@@ -1,18 +1,13 @@
-// ============================================
-// БАЗА 125 ГЕРОЕВ DOTA 2 (с ИСПРАВЛЕННЫМИ именами иконок)
-// ============================================
-
 const ICON_URL = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/';
 
 const heroesDB = [
-    // === СИЛА (Strength) ===
     {name:"Axe",ru:"Акс",attr:"Strength",role:"Offlane/Initiator",difficulty:"Easy",icon:"axe"},
     {name:"Beastmaster",ru:"Бистмастер",attr:"Strength",role:"Offlane",difficulty:"Medium",icon:"beastmaster"},
     {name:"Brewmaster",ru:"Брюмастер",attr:"Strength",role:"Offlane",difficulty:"Hard",icon:"brewmaster"},
     {name:"Bristleback",ru:"Бристлбэк",attr:"Strength",role:"Offlane",difficulty:"Easy",icon:"bristleback"},
     {name:"Centaur Warrunner",ru:"Кентавр",attr:"Strength",role:"Offlane",difficulty:"Easy",icon:"centaur"},
-    {name:"Chaos Knight",ru:"Хаос Найт",attr:"Strength",role:"Carry",difficulty:"Easy",icon:"chaos_knight"},
-    {name:"Clockwerk",ru:"Клокверк",attr:"Strength",role:"Support/Offlane",difficulty:"Medium",icon:"rattletrap"}, // ИСПРАВЛЕНО
+    {name:"Chaos Knight",ru:"Хаос Найт",attr:"Universal",role:"Carry",difficulty:"Easy",icon:"chaos_knight"},
+    {name:"Clockwerk",ru:"Клокверк",attr:"Strength",role:"Support/Offlane",difficulty:"Medium",icon:"rattletrap"},
     {name:"Dawnbreaker",ru:"Давнбрейкер",attr:"Strength",role:"Carry/Offlane",difficulty:"Medium",icon:"dawnbreaker"},
     {name:"Dragon Knight",ru:"Драгон Найт",attr:"Strength",role:"Mid/Offlane",difficulty:"Easy",icon:"dragon_knight"},
     {name:"Earth Spirit",ru:"Земляной Дух",attr:"Strength",role:"Support/Roamer",difficulty:"Hard",icon:"earth_spirit"},
@@ -21,7 +16,7 @@ const heroesDB = [
     {name:"Huskar",ru:"Хускар",attr:"Strength",role:"Mid",difficulty:"Medium",icon:"huskar"},
     {name:"Kunkka",ru:"Кунка",attr:"Strength",role:"Mid/Offlane",difficulty:"Medium",icon:"kunkka"},
     {name:"Legion Commander",ru:"Легион Коммандер",attr:"Strength",role:"Offlane",difficulty:"Easy",icon:"legion_commander"},
-    {name:"Lifestealer",ru:"Лайфстилер",attr:"Strength",role:"Carry",difficulty:"Easy",icon:"life_stealer"}, // ИСПРАВЛЕНО
+    {name:"Lifestealer",ru:"Лайфстилер",attr:"Strength",role:"Carry",difficulty:"Easy",icon:"life_stealer"},
     {name:"Lycan",ru:"Ликан",attr:"Strength",role:"Carry/Offlane",difficulty:"Medium",icon:"lycan"},
     {name:"Mars",ru:"Марс",attr:"Strength",role:"Offlane",difficulty:"Medium",icon:"mars"},
     {name:"Night Stalker",ru:"Найт Сталкер",attr:"Strength",role:"Offlane/Roamer",difficulty:"Easy",icon:"night_stalker"},
@@ -34,15 +29,13 @@ const heroesDB = [
     {name:"Spirit Breaker",ru:"Спирит Брейкер",attr:"Strength",role:"Roamer/Support",difficulty:"Easy",icon:"spirit_breaker"},
     {name:"Sven",ru:"Свен",attr:"Strength",role:"Carry",difficulty:"Easy",icon:"sven"},
     {name:"Tidehunter",ru:"Тайдхантер",attr:"Strength",role:"Offlane",difficulty:"Easy",icon:"tidehunter"},
-    {name:"Timbersaw",ru:"Тимберсоу",attr:"Strength",role:"Offlane/Mid",difficulty:"Medium",icon:"shredder"}, // ИСПРАВЛЕНО
+    {name:"Timbersaw",ru:"Тимберсоу",attr:"Strength",role:"Offlane/Mid",difficulty:"Medium",icon:"shredder"},
     {name:"Tiny",ru:"Тини",attr:"Strength",role:"Mid/Offlane",difficulty:"Medium",icon:"tiny"},
     {name:"Treant Protector",ru:"Триант",attr:"Strength",role:"Support",difficulty:"Easy",icon:"treant"},
     {name:"Tusk",ru:"Таск",attr:"Strength",role:"Roamer/Support",difficulty:"Medium",icon:"tusk"},
     {name:"Underlord",ru:"Андерлорд",attr:"Strength",role:"Offlane",difficulty:"Medium",icon:"abyssal_underlord"},
     {name:"Undying",ru:"Андрайинг",attr:"Strength",role:"Offlane/Support",difficulty:"Easy",icon:"undying"},
     {name:"Wraith King",ru:"Рейт Кинг",attr:"Strength",role:"Carry",difficulty:"Easy",icon:"skeleton_king"},
-
-    // === ЛОВКОСТЬ (Agility) ===
     {name:"Anti-Mage",ru:"Антимаг",attr:"Agility",role:"Carry",difficulty:"Medium",icon:"antimage"},
     {name:"Arc Warden",ru:"Арк Варден",attr:"Agility",role:"Mid/Carry",difficulty:"Hard",icon:"arc_warden"},
     {name:"Bloodseeker",ru:"Бладсикер",attr:"Agility",role:"Carry/Offlane",difficulty:"Easy",icon:"bloodseeker"},
@@ -57,7 +50,7 @@ const heroesDB = [
     {name:"Juggernaut",ru:"Джаггернаут",attr:"Agility",role:"Carry",difficulty:"Easy",icon:"juggernaut"},
     {name:"Kez",ru:"Кез",attr:"Agility",role:"Carry",difficulty:"Hard",icon:"kez"},
     {name:"Luna",ru:"Луна",attr:"Agility",role:"Carry",difficulty:"Easy",icon:"luna"},
-    {name:"Marci",ru:"Марси",attr:"Agility",role:"Support/Offlane",difficulty:"Medium",icon:"marci"},
+    {name:"Marci",ru:"Марси",attr:"Universal",role:"Support/Offlane",difficulty:"Medium",icon:"marci"},
     {name:"Medusa",ru:"Медуза",attr:"Agility",role:"Carry",difficulty:"Easy",icon:"medusa"},
     {name:"Meepo",ru:"Мипо",attr:"Agility",role:"Mid/Carry",difficulty:"Very Hard",icon:"meepo"},
     {name:"Mirana",ru:"Мирана",attr:"Agility",role:"Support/Roamer",difficulty:"Medium",icon:"mirana"},
@@ -70,7 +63,7 @@ const heroesDB = [
     {name:"Riki",ru:"Рики",attr:"Agility",role:"Carry/Roamer",difficulty:"Easy",icon:"riki"},
     {name:"Shadow Fiend",ru:"Шадоу Фиенд",attr:"Agility",role:"Mid/Carry",difficulty:"Hard",icon:"nevermore"},
     {name:"Sniper",ru:"Снайпер",attr:"Agility",role:"Carry/Mid",difficulty:"Easy",icon:"sniper"},
-    {name:"Spectre",ru:"Спектра",attr:"Agility",role:"Carry",difficulty:"Medium",icon:"spectre"},
+    {name:"Spectre",ru:"Спектра",attr:"Universal",role:"Carry",difficulty:"Medium",icon:"spectre"},
     {name:"Templar Assassin",ru:"Темплар Ассассин",attr:"Agility",role:"Mid/Carry",difficulty:"Hard",icon:"templar_assassin"},
     {name:"Terrorblade",ru:"Террорблейд",attr:"Agility",role:"Carry",difficulty:"Medium",icon:"terrorblade"},
     {name:"Troll Warlord",ru:"Тролль",attr:"Agility",role:"Carry",difficulty:"Medium",icon:"troll_warlord"},
@@ -79,8 +72,6 @@ const heroesDB = [
     {name:"Venomancer",ru:"Веномансер",attr:"Agility",role:"Support/Offlane",difficulty:"Easy",icon:"venomancer"},
     {name:"Viper",ru:"Вайпер",attr:"Agility",role:"Mid/Offlane",difficulty:"Easy",icon:"viper"},
     {name:"Weaver",ru:"Вивер",attr:"Agility",role:"Carry/Offlane",difficulty:"Medium",icon:"weaver"},
-
-    // === ИНТЕЛЛЕКТ (Intelligence) ===
     {name:"Ancient Apparition",ru:"Аппарат",attr:"Intelligence",role:"Support",difficulty:"Medium",icon:"ancient_apparition"},
     {name:"Batrider",ru:"Батрайдер",attr:"Intelligence",role:"Offlane/Mid",difficulty:"Medium",icon:"batrider"},
     {name:"Chen",ru:"Чен",attr:"Intelligence",role:"Support/Roamer",difficulty:"Very Hard",icon:"chen"},
@@ -92,7 +83,7 @@ const heroesDB = [
     {name:"Enigma",ru:"Энигма",attr:"Intelligence",role:"Offlane/Support",difficulty:"Medium",icon:"enigma"},
     {name:"Grimstroke",ru:"Гримстроук",attr:"Intelligence",role:"Support",difficulty:"Medium",icon:"grimstroke"},
     {name:"Invoker",ru:"Инвокер",attr:"Intelligence",role:"Mid",difficulty:"Very Hard",icon:"invoker"},
-    {name:"Io",ru:"Ио",attr:"Intelligence",role:"Support",difficulty:"Very Hard",icon:"wisp"}, // ИСПРАВЛЕНО
+    {name:"Io",ru:"Ио",attr:"Universal",role:"Support",difficulty:"Very Hard",icon:"wisp"},
     {name:"Jakiro",ru:"Джакиро",attr:"Intelligence",role:"Support",difficulty:"Easy",icon:"jakiro"},
     {name:"Keeper of the Light",ru:"Кипер",attr:"Intelligence",role:"Support/Mid",difficulty:"Medium",icon:"keeper_of_the_light"},
     {name:"Leshrac",ru:"Лешрак",attr:"Intelligence",role:"Mid/Offlane",difficulty:"Medium",icon:"leshrac"},
@@ -100,7 +91,7 @@ const heroesDB = [
     {name:"Lina",ru:"Лина",attr:"Intelligence",role:"Mid/Support",difficulty:"Medium",icon:"lina"},
     {name:"Lion",ru:"Лион",attr:"Intelligence",role:"Support",difficulty:"Easy",icon:"lion"},
     {name:"Muerta",ru:"Муэрта",attr:"Intelligence",role:"Carry/Support",difficulty:"Medium",icon:"muerta"},
-    {name:"Necrophos",ru:"Некрофос",attr:"Intelligence",role:"Offlane/Mid",difficulty:"Easy",icon:"necrolyte"}, // ИСПРАВЛЕНО
+    {name:"Necrophos",ru:"Некрофос",attr:"Intelligence",role:"Offlane/Mid",difficulty:"Easy",icon:"necrolyte"},
     {name:"Oracle",ru:"Оракул",attr:"Intelligence",role:"Support",difficulty:"Hard",icon:"oracle"},
     {name:"Outworld Destroyer",ru:"Аутворлд",attr:"Intelligence",role:"Mid",difficulty:"Medium",icon:"obsidian_destroyer"},
     {name:"Puck",ru:"Пак",attr:"Intelligence",role:"Mid",difficulty:"Hard",icon:"puck"},
@@ -119,17 +110,15 @@ const heroesDB = [
     {name:"Winter Wyvern",ru:"Виверна",attr:"Intelligence",role:"Support",difficulty:"Medium",icon:"winter_wyvern"},
     {name:"Witch Doctor",ru:"Витч Доктор",attr:"Intelligence",role:"Support",difficulty:"Easy",icon:"witch_doctor"},
     {name:"Zeus",ru:"Зевс",attr:"Intelligence",role:"Mid/Support",difficulty:"Easy",icon:"zuus"},
-
-    // === УНИВЕРСАЛЬНЫЕ (Universal) ===
     {name:"Abaddon",ru:"Абаддон",attr:"Universal",role:"Support/Offlane",difficulty:"Easy",icon:"abaddon"},
     {name:"Alchemist",ru:"Алхимик",attr:"Universal",role:"Carry/Mid",difficulty:"Medium",icon:"alchemist"},
     {name:"Bane",ru:"Бейн",attr:"Universal",role:"Support",difficulty:"Medium",icon:"bane"},
     {name:"Dazzle",ru:"Дазл",attr:"Universal",role:"Support",difficulty:"Easy",icon:"dazzle"},
     {name:"Death Prophet",ru:"Дес Профет",attr:"Universal",role:"Mid/Offlane",difficulty:"Medium",icon:"death_prophet"},
-    {name:"Doom",ru:"Дум",attr:"Universal",role:"Offlane",difficulty:"Medium",icon:"doom_bringer"}, // ИСПРАВЛЕНО
+    {name:"Doom",ru:"Дум",attr:"Strength",role:"Offlane",difficulty:"Medium",icon:"doom_bringer"},
     {name:"Lone Druid",ru:"Лоне Друид",attr:"Universal",role:"Carry/Mid",difficulty:"Hard",icon:"lone_druid"},
-    {name:"Magnus",ru:"Магнус",attr:"Universal",role:"Offlane",difficulty:"Medium",icon:"magnataur"}, // ИСПРАВЛЕНО
-    {name:"Nature's Prophet",ru:"Фурион",attr:"Universal",role:"Offlane/Support",difficulty:"Medium",icon:"furion"}, // ИСПРАВЛЕНО
+    {name:"Magnus",ru:"Магнус",attr:"Strength",role:"Offlane",difficulty:"Medium",icon:"magnataur"},
+    {name:"Nature's Prophet",ru:"Фурион",attr:"Intelligence",role:"Offlane/Support",difficulty:"Medium",icon:"furion"},
     {name:"Nyx Assassin",ru:"Никс Ассассин",attr:"Universal",role:"Support/Roamer",difficulty:"Medium",icon:"nyx_assassin"},
     {name:"Ogre Magi",ru:"Огр Маги",attr:"Universal",role:"Support",difficulty:"Easy",icon:"ogre_magi"},
     {name:"Pangolier",ru:"Панголье",attr:"Universal",role:"Mid/Offlane",difficulty:"Medium",icon:"pangolier"},
@@ -139,9 +128,6 @@ const heroesDB = [
     {name:"Windranger",ru:"Виндрейнджер",attr:"Universal",role:"Mid/Offlane/Support",difficulty:"Medium",icon:"windrunner"}
 ];
 
-// ============================================
-// СЛОВАРЬ СЛЕНГА
-// ============================================
 const heroAliases = {
     'пудж':'Pudge','пуджа':'Pudge','пуджу':'Pudge','хук':'Pudge','крюк':'Pudge',
     'инвокер':'Invoker','инва':'Invoker',
@@ -165,16 +151,10 @@ const heroAliases = {
     'шаман':'Shadow Shaman','рубик':'Rubick'
 };
 
-// ============================================
-// ПЕРЕВОДЫ
-// ============================================
 const attrTranslations = {Strength:'Сила',Agility:'Ловкость',Intelligence:'Интеллект',Universal:'Универсальный'};
 const difficultyTranslations = {Easy:'Легко',Medium:'Средне',Hard:'Сложно','Very Hard':'Очень сложно'};
 const roleTranslations = {Carry:'Керри',Mid:'Мид',Offlane:'Оффлейн',Support:'Саппорт',Roamer:'Роамер',Initiator:'Инициатор'};
 
-// ============================================
-// ФИЛЬТРЫ
-// ============================================
 let currentFilter = {search:'',attr:'all',role:'all',difficulty:'all'};
 const uniqueAttrs = [...new Set(heroesDB.map(h=>h.attr))];
 const uniqueRoles = [...new Set(heroesDB.flatMap(h=>h.role.split('/')))];
@@ -196,47 +176,57 @@ function findHero(query) {
 }
 
 function filterHeroes() {
-    return heroesDB.filter(hero => {
-        const s = !currentFilter.search || hero.name.toLowerCase().includes(currentFilter.search.toLowerCase()) || hero.ru.toLowerCase().includes(currentFilter.search.toLowerCase());
+    const attrOrder = {Strength:1, Agility:2, Intelligence:3, Universal:4};
+
+    const filtered = heroesDB.filter(hero => {
+        const s = !currentFilter.search || 
+                  hero.name.toLowerCase().includes(currentFilter.search.toLowerCase()) || 
+                  hero.ru.toLowerCase().includes(currentFilter.search.toLowerCase());
         const a = currentFilter.attr==='all' || hero.attr===currentFilter.attr;
         const r = currentFilter.role==='all' || hero.role.includes(currentFilter.role);
         const d = currentFilter.difficulty==='all' || hero.difficulty===currentFilter.difficulty;
-        return s&&a&&r&&d;
+        return s && a && r && d;
     });
+
+    filtered.sort((h1, h2) => {
+        if (attrOrder[h1.attr] !== attrOrder[h2.attr]) {
+            return attrOrder[h1.attr] - attrOrder[h2.attr];
+        }
+        return h1.name.localeCompare(h2.name);
+    });
+
+    return filtered;
 }
 
-// ============================================
-// ОТОБРАЖЕНИЕ С ЗАГЛУШКОЙ ЕСЛИ ИКОНКА НЕ ЗАГРУЗИЛАСЬ
-// ============================================
 function displayHeroes(heroes) {
     const heroList = document.getElementById('heroList');
     const countElement = document.getElementById('heroCount');
-    if (countElement) countElement.textContent = `Найдено героев: ${heroes.length}`;
+    if (countElement) countElement.textContent = `${heroes.length} героев`;
     heroList.innerHTML = '';
-    if (!heroes.length) { heroList.innerHTML = '<p style="text-align:center;padding:20px;opacity:.7">Герои не найдены 😔</p>'; return; }
+    if (!heroes.length) { heroList.innerHTML = '<p style="text-align:center;padding:40px;opacity:.5;font-size:14px">Герои не найдены</p>'; return; }
 
     heroes.forEach(hero => {
         const card = document.createElement('div');
         card.className = 'hero-card';
-        let attrColor = '#fff';
-        if (hero.attr==='Strength') attrColor='#ec4848';
-        if (hero.attr==='Agility') attrColor='#48ec6f';
-        if (hero.attr==='Intelligence') attrColor='#48b4ec';
-        if (hero.attr==='Universal') attrColor='#ecb448';
+        
+        let attrClass = '';
+        if (hero.attr === 'Strength') attrClass = 'attr-str';
+        else if (hero.attr === 'Agility') attrClass = 'attr-agi';
+        else if (hero.attr === 'Intelligence') attrClass = 'attr-int';
+        else if (hero.attr === 'Universal') attrClass = 'attr-uni';
 
         const iconUrl = ICON_URL + hero.icon + '.png';
-        const firstLetter = hero.name.charAt(0);
 
         card.innerHTML = `
-            <div class="hero-icon-wrapper">
+            <div class="hero-portrait">
                 <img src="${iconUrl}" alt="${hero.name}" class="hero-icon"
-                     onerror="this.outerHTML='<div class=\\'hero-fallback\\' style=\\'background:${attrColor}\\'>${firstLetter}</div>'">
+                     onerror="this.style.display='none';this.parentElement.classList.add('no-img')">
+                <div class="hero-attr-bar ${attrClass}"></div>
+                <div class="hero-overlay">
+                    <div class="hero-name">${hero.name}</div>
+                    <div class="hero-name-ru">${hero.ru}</div>
+                </div>
             </div>
-            <h4 style="color:${attrColor}">${hero.name}</h4>
-            <p class="hero-ru">${hero.ru}</p>
-            <p class="hero-attr" style="color:${attrColor}">${attrTranslations[hero.attr]}</p>
-            <p class="hero-role">${hero.role}</p>
-            <p class="hero-diff">Сложность: ${difficultyTranslations[hero.difficulty]}</p>
         `;
         card.addEventListener('click', () => showHeroInfo(hero));
         heroList.appendChild(card);
