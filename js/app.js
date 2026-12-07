@@ -94,15 +94,49 @@ function openHeroModal(hero) {
             'arcane_boots': 'Arcane', 'tranquil_boots': 'Tranquil', 'maelstrom': 'Maelstrom', 'radiance': 'Radiance'
         };
 
-        itemsHtml = '<div style="margin-top:16px"><h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#ff6b2c">🛒 Лучшая сборка:</h4><div style="display:flex;flex-wrap:wrap;gap:8px">';
-        s.items.forEach(item => {
-            const name = itemNames[item] || item.replace(/_/g, ' ');
-            itemsHtml += `<div style="text-align:center;width:60px">
-                <img src="${ITEM_URL}${item}.png" style="width:50px;height:38px;object-fit:contain;background:#1a1a1a;border-radius:6px;border:1px solid #2e2e2e" onerror="this.parentElement.style.display='none'">
-                <div style="font-size:9px;color:#a3a3a3;margin-top:3px;line-height:1.2">${name}</div>
-            </div>`;
-        });
-        itemsHtml += '</div></div>';
+        // Лучшая сборка предметов по стадиям игры
+let itemsHtml = '';
+if (s && s.items) {
+    const itemNames = {
+        'bfury': 'Battle Fury', 'manta': 'Manta Style', 'abyssal_blade': 'Abyssal Blade',
+        'butterfly': 'Butterfly', 'black_king_bar': 'BKB', 'blade_mail': 'Blade Mail',
+        'blink': 'Blink Dagger', 'heart': 'Heart', 'crimson_guard': 'Crimson Guard',
+        'pipe': 'Pipe', 'ultimate_scepter': "Aghanim's", 'aghanims_shard': "Aghanim's Shard",
+        'force_staff': 'Force Staff', 'glimmer_cape': 'Glimmer Cape', 'guardian_greaves': 'Guardian Greaves',
+        'aether_lens': 'Aether Lens', 'dragon_lance': 'Dragon Lance', 'hurricane_pike': 'Hurricane Pike',
+        'assault': 'Assault', 'skadi': 'Eye of Skadi', 'diffusal': 'Diffusal Blade',
+        'bloodstone': 'Bloodstone', 'sphere': "Linken's", 'orchid': 'Orchid',
+        'daedalus': 'Daedalus', 'desolator': 'Desolator', 'satanic': 'Satanic', 'shivas': "Shiva's",
+        'refresher': 'Refresher', 'octarine_core': 'Octarine', 'sheepstick': 'Scythe',
+        'mkb': 'MKB', 'silver_edge': 'Silver Edge', 'bloodthorn': 'Bloodthorn',
+        'travel_boots': 'BoT', 'phase_boots': 'Phase', 'power_treads': 'Treads',
+        'arcane_boots': 'Arcane', 'tranquil_boots': 'Tranquil', 'maelstrom': 'Maelstrom', 'radiance': 'Radiance'
+    };
+
+    const stages = [
+        {key: 'early', name: '🌅 Начало игры', color: '#48ec6f'},
+        {key: 'mid', name: '☀️ Середина игры', color: '#ecb448'},
+        {key: 'late', name: '🌙 Поздняя игра', color: '#b83a2d'}
+    ];
+
+    itemsHtml = '<div style="margin-top:16px">';
+    stages.forEach(stage => {
+        const stageItems = s.items[stage.key] || [];
+        if (stageItems.length > 0) {
+            itemsHtml += `<h4 style="font-size:13px;font-weight:700;margin-bottom:8px;color:${stage.color}">${stage.name}:</h4>`;
+            itemsHtml += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">';
+            stageItems.forEach(item => {
+                const name = itemNames[item] || item.replace(/_/g, ' ');
+                itemsHtml += `<div style="text-align:center;width:55px">
+                    <img src="${ITEM_URL}${item}.png" style="width:45px;height:34px;object-fit:contain;background:#1a1a1a;border-radius:4px;border:1px solid #2e2e2e" onerror="this.parentElement.style.display='none'">
+                    <div style="font-size:8px;color:#a3a3a3;margin-top:2px;line-height:1.1">${name}</div>
+                </div>`;
+            });
+            itemsHtml += '</div>';
+        }
+    });
+    itemsHtml += '</div>';
+}
     }
 
     body.innerHTML = `
